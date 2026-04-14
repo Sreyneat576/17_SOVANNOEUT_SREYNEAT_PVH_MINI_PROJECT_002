@@ -6,7 +6,7 @@ import { Card, CardBody, Button, Image } from "@heroui/react";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { orderProduct } from "@/services/product.service";
 
-export default function CartClient() {
+export default function CartClient({token}) {
   const { cartItems, removeFromCart, increaseQty, decreaseQty, clearCart } =
     useCart();
 
@@ -27,7 +27,6 @@ export default function CartClient() {
           orderQty: item.quantity,
         })),
       };
-      const token = null;
       const result = await orderProduct(token, orderData);
       console.log("Order success:", result);
       clearCart();
